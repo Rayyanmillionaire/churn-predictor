@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Button } from "@/components/ui/button"
-import { MessageSquare, PhoneCall } from "lucide-react"
+import { MessageSquare, PhoneCall, UserRound } from "lucide-react"
 
 // Mock data for UI development
 const mockCustomers = [
@@ -34,60 +34,77 @@ const mockCustomers = [
 
 export default function CustomersPage() {
   return (
-    <div className="flex flex-col gap-6 w-full">
+    <div className="flex flex-col gap-6 w-full p-2">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight">Customers</h1>
+        <div className="space-y-1">
+          <h1 className="text-3xl font-bold tracking-tight text-slate-900">Customers</h1>
+          <p className="text-slate-500">Manage and predict retention for your client base.</p>
+        </div>
+        <Button className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">
+          Export CSV
+        </Button>
       </div>
       
-      <Card>
-        <CardHeader>
-          <CardTitle>At-Risk Customers</CardTitle>
+      <Card className="border-slate-100 shadow-sm overflow-hidden">
+        <CardHeader className="bg-slate-50/50 border-b border-slate-100 pb-4">
+          <CardTitle className="text-lg">At-Risk Customers</CardTitle>
           <CardDescription>
-            Customers sorted by their likelihood of churning. Contact high-risk customers immediately.
+            Customers sorted by their likelihood of churning. Focus on the red items first.
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-0">
           <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Customer</TableHead>
-                <TableHead>Last Visit</TableHead>
-                <TableHead>Risk Score</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead className="text-right">Action</TableHead>
+            <TableHeader className="bg-slate-50/80">
+              <TableRow className="border-slate-100 hover:bg-transparent">
+                <TableHead className="pl-6 font-semibold text-slate-600">Customer</TableHead>
+                <TableHead className="font-semibold text-slate-600">Last Visit</TableHead>
+                <TableHead className="font-semibold text-slate-600">Risk Score</TableHead>
+                <TableHead className="font-semibold text-slate-600">Status</TableHead>
+                <TableHead className="text-right pr-6 font-semibold text-slate-600">Action</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {mockCustomers.map((customer) => (
-                <TableRow key={customer.id}>
-                  <TableCell className="font-medium">
-                    <div>{customer.name}</div>
-                    <div className="text-xs text-gray-500">{customer.phone}</div>
+                <TableRow key={customer.id} className="border-slate-100 hover:bg-slate-50/80 transition-colors">
+                  <TableCell className="pl-6 py-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+                        <UserRound className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <div className="font-semibold text-slate-900">{customer.name}</div>
+                        <div className="text-xs text-slate-500">{customer.phone}</div>
+                      </div>
+                    </div>
                   </TableCell>
-                  <TableCell>{customer.lastVisit}</TableCell>
+                  <TableCell className="text-slate-600 font-medium">{customer.lastVisit}</TableCell>
                   <TableCell>
-                    <div className="flex items-center gap-2">
-                      <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                    <div className="flex items-center gap-3">
+                      <div className="w-24 h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
                         <div 
-                          className={`h-full ${customer.riskLevel === 'High' ? 'bg-red-500' : customer.riskLevel === 'Medium' ? 'bg-amber-500' : 'bg-green-500'}`}
+                          className={`h-full ${customer.riskLevel === 'High' ? 'bg-red-500' : customer.riskLevel === 'Medium' ? 'bg-amber-400' : 'bg-emerald-500'}`}
                           style={{ width: `${customer.riskScore}%` }}
                         />
                       </div>
-                      <span className="text-sm font-medium">{customer.riskScore}</span>
+                      <span className="text-sm font-bold text-slate-700 w-6">{customer.riskScore}</span>
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Badge variant={customer.riskLevel === 'High' ? 'destructive' : customer.riskLevel === 'Medium' ? 'secondary' : 'default'}
-                           className={customer.riskLevel === 'Medium' ? 'bg-amber-500 hover:bg-amber-600 text-white' : customer.riskLevel === 'Low' ? 'bg-green-500 hover:bg-green-600' : ''}>
-                      {customer.riskLevel}
+                    <Badge variant="outline"
+                           className={`font-semibold border ${
+                             customer.riskLevel === 'High' ? 'bg-red-50 text-red-700 border-red-200' : 
+                             customer.riskLevel === 'Medium' ? 'bg-amber-50 text-amber-700 border-amber-200' : 
+                             'bg-emerald-50 text-emerald-700 border-emerald-200'
+                           }`}>
+                      {customer.riskLevel} Risk
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right pr-6">
                     <div className="flex justify-end gap-2">
-                      <Button size="icon" variant="outline" className="h-8 w-8 text-indigo-600 border-indigo-200 hover:bg-indigo-50">
+                      <Button size="icon" variant="outline" className="h-9 w-9 text-indigo-600 border-indigo-100 bg-indigo-50/50 hover:bg-indigo-100 hover:text-indigo-700 transition-colors shadow-none rounded-md">
                         <MessageSquare className="h-4 w-4" />
                       </Button>
-                      <Button size="icon" variant="outline" className="h-8 w-8 text-indigo-600 border-indigo-200 hover:bg-indigo-50">
+                      <Button size="icon" variant="outline" className="h-9 w-9 text-indigo-600 border-indigo-100 bg-indigo-50/50 hover:bg-indigo-100 hover:text-indigo-700 transition-colors shadow-none rounded-md">
                         <PhoneCall className="h-4 w-4" />
                       </Button>
                     </div>
