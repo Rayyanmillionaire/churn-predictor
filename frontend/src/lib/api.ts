@@ -2,7 +2,7 @@ import { createClient } from './supabase/client'
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 
-async function getAuthHeaders() {
+async function getAuthHeaders(): Promise<Record<string, string>> {
   const supabase = createClient()
   const { data: { session } } = await supabase.auth.getSession()
   
