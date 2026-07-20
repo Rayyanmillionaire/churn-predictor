@@ -19,6 +19,11 @@ export default function LoginPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!email || !password) {
+      setError("Please enter both email and password.")
+      return
+    }
+    
     setLoading(true)
     setError(null)
     
@@ -38,6 +43,11 @@ export default function LoginPage() {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!email || !password) {
+      setError("Please enter both email and password to create an account.")
+      return
+    }
+    
     setLoading(true)
     setError(null)
     
