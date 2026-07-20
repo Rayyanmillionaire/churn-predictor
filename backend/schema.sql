@@ -4,6 +4,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 -- Businesses (Tenants)
 CREATE TABLE public.businesses (
     id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+    auth_id UUID REFERENCES auth.users(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
     owner_email TEXT NOT NULL UNIQUE,
     plan_tier TEXT DEFAULT 'free',
@@ -51,6 +52,46 @@ ALTER TABLE public.customers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.predictions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.contact_log ENABLE ROW LEVEL SECURITY;
 
--- Note: For a real production app using Supabase Auth, you would tie RLS to auth.uid().
--- Since we might mock auth for the MVP or use a simplified approach, we can define policies later
--- based on the chosen authentication method.
+-- Business Policy
+CREATE POLICY "Users can only view their own business"
+ON public.businesses FOR ALL
+USING (auth_id = auth.uid());
+
+-- Customer Policy
+CREATE POLICY "Users can view customers of their business"
+ON public.customers FOR ALL
+USING (business_id IN (
+  SELECT id FROM public.businesses WHERE auth_id = auth.uid()
+));
+
+-- Predictions Policy
+CREATE POLICY "Users can view predictions of their customers"
+ON public.predictions FOR ALL
+USING (customer_id IN (
+  SELECT id FROM public.customers WHERE business_id IN (
+    SELECT id FROM public.businesses WHERE auth_id = auth.uid()
+  )
+));
+
+-- Contact Log Policy
+CREATE POLICY "Users can manage contact logs of their customers"
+ON public.contact_log FOR ALL
+USING (customer_id IN (
+  SELECT id FROM public.customers WHERE business_id IN (
+    SELECT id FROM public.businesses WHERE auth_id = auth.uid()
+  )
+));
+
+-- Trigger to create a business tenant when a user signs up
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS trigger AS $$
+BEGIN
+  INSERT INTO public.businesses (auth_id, name, owner_email)
+  VALUES (new.id, 'My Business', new.email);
+  RETURN new;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE PROCEDURE public.handle_new_user();

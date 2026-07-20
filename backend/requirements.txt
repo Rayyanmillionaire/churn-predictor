@@ -1,7 +1,0 @@
-fastapi
-uvicorn
-pandas
-supabase
-python-multipart
-python-dotenv
-pydantic
