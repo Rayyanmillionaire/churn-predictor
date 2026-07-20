@@ -2,11 +2,12 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card'
 import { BarChart3 } from 'lucide-react'
 
 export default function LoginPage() {
@@ -38,30 +39,6 @@ export default function LoginPage() {
     } else {
       router.push('/dashboard')
       router.refresh()
-    }
-  }
-
-  const handleSignUp = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!email || !password) {
-      setError("Please enter both email and password to create an account.")
-      return
-    }
-    
-    setLoading(true)
-    setError(null)
-    
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-    })
-
-    if (error) {
-      setError(error.message)
-      setLoading(false)
-    } else {
-      setError("Check your email for the confirmation link.")
-      setLoading(false)
     }
   }
 
@@ -105,16 +82,21 @@ export default function LoginPage() {
             {error && (
               <div className="text-sm text-red-500 font-medium">{error}</div>
             )}
-            <div className="flex flex-col gap-2 pt-2">
+            <div className="pt-2">
               <Button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700" disabled={loading}>
                 {loading ? "Signing in..." : "Sign In"}
-              </Button>
-              <Button type="button" variant="outline" className="w-full" onClick={handleSignUp} disabled={loading}>
-                Create an account
               </Button>
             </div>
           </form>
         </CardContent>
+        <CardFooter className="flex justify-center border-t p-4 mt-2">
+          <div className="text-sm text-gray-500">
+            Don't have an account?{" "}
+            <Link href="/signup" className="text-indigo-600 font-semibold hover:underline">
+              Sign up
+            </Link>
+          </div>
+        </CardFooter>
       </Card>
     </div>
   )
