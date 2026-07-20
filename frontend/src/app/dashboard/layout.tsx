@@ -1,11 +1,21 @@
 import Link from "next/link"
 import { Users, Upload, Settings, LayoutDashboard, LogOut } from "lucide-react"
 
-export default function DashboardLayout({
+import { redirect } from 'next/navigation'
+import { createClient } from '@/lib/supabase/server'
+
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const supabase = await createClient()
+  const { data: { session } } = await supabase.auth.getSession()
+
+  if (!session) {
+    redirect('/login')
+  }
+
   return (
     <div className="flex min-h-screen w-full bg-gray-50/50">
       <aside className="hidden w-64 flex-col border-r bg-white sm:flex">
