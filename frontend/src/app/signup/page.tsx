@@ -61,9 +61,11 @@ export default function SignUpPage() {
               <div className="text-sm font-medium text-green-600">
                 Account created successfully! Check your email for the confirmation link.
               </div>
-              <Button asChild className="w-full bg-indigo-600 hover:bg-indigo-700">
-                <Link href="/login">Go to Login</Link>
-              </Button>
+              <Link href="/login">
+                <Button className="w-full bg-indigo-600 hover:bg-indigo-700">
+                  Go to Login
+                </Button>
+              </Link>
             </div>
           ) : (
             <form className="space-y-4" onSubmit={handleSignUp}>

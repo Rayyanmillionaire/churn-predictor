@@ -16,10 +16,10 @@ export default function Home() {
           <span className="font-bold text-2xl tracking-tight text-slate-900">Retain<span className="text-indigo-600">AI</span></span>
         </Link>
         <nav className="ml-auto flex gap-6 sm:gap-8 items-center">
-          <Link className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors" href="#">
+          <Link className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors" href="#features">
             Features
           </Link>
-          <Link className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors" href="#">
+          <Link className="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors" href="#pricing">
             Pricing
           </Link>
           <Link href="/dashboard">
@@ -68,7 +68,7 @@ export default function Home() {
                     Start Retaining <ArrowRight className="w-5 h-5" />
                   </Button>
                 </Link>
-                <Link href="/dashboard">
+                <Link href="/demo">
                   <Button size="lg" variant="outline" className="rounded-full px-8 h-14 text-lg border-slate-200 hover:bg-slate-50 transition-all hover:shadow-md">
                     View Interactive Demo
                   </Button>
@@ -79,7 +79,7 @@ export default function Home() {
         </section>
         
         {/* Features Section */}
-        <section className="w-full py-24 bg-white border-t border-slate-100 relative z-10 shadow-[0_-20px_40px_-15px_rgba(0,0,0,0.05)]">
+        <section id="features" className="w-full py-24 bg-white border-t border-slate-100 relative z-10 shadow-[0_-20px_40px_-15px_rgba(0,0,0,0.05)]">
           <div className="container px-4 md:px-6 mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Everything you need to grow</h2>
@@ -119,6 +119,71 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Pricing Section */}
+        <section id="pricing" className="w-full py-24 bg-slate-50 relative z-10">
+          <div className="container px-4 md:px-6 mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Simple, transparent pricing</h2>
+              <p className="mt-4 text-lg text-slate-600 max-w-2xl mx-auto">Start for free, upgrade when you need more power.</p>
+            </div>
+            
+            <div className="grid gap-8 sm:grid-cols-2 max-w-4xl mx-auto">
+              <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col">
+                <h3 className="text-2xl font-bold text-slate-900">Free</h3>
+                <div className="mt-4 flex items-baseline text-5xl font-extrabold text-slate-900">
+                  ₹0
+                  <span className="ml-1 text-xl font-medium text-slate-500">/mo</span>
+                </div>
+                <p className="mt-4 text-slate-600">Perfect for small businesses getting started with retention.</p>
+                <ul className="mt-8 space-y-4 flex-1">
+                  <li className="flex gap-3 items-center text-slate-700">
+                    <ArrowRight className="w-4 h-4 text-indigo-600" /> Up to 50 customers
+                  </li>
+                  <li className="flex gap-3 items-center text-slate-700">
+                    <ArrowRight className="w-4 h-4 text-indigo-600" /> Manual CSV upload & scoring
+                  </li>
+                  <li className="flex gap-3 items-center text-slate-700">
+                    <ArrowRight className="w-4 h-4 text-indigo-600" /> Dashboard access
+                  </li>
+                </ul>
+                <Link href="/dashboard" className="mt-8">
+                  <Button className="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-full h-12">
+                    Get Started
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="bg-indigo-600 p-8 rounded-3xl border border-indigo-500 shadow-xl shadow-indigo-200 flex flex-col relative overflow-hidden">
+                <div className="absolute top-0 right-0 bg-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                  RECOMMENDED
+                </div>
+                <h3 className="text-2xl font-bold text-white">Pro</h3>
+                <div className="mt-4 flex items-baseline text-5xl font-extrabold text-white">
+                  ₹999
+                  <span className="ml-1 text-xl font-medium text-indigo-200">/mo</span>
+                </div>
+                <p className="mt-4 text-indigo-100">For growing businesses that want retention on autopilot.</p>
+                <ul className="mt-8 space-y-4 flex-1">
+                  <li className="flex gap-3 items-center text-indigo-50">
+                    <ArrowRight className="w-4 h-4 text-indigo-300" /> Up to 500 customers
+                  </li>
+                  <li className="flex gap-3 items-center text-indigo-50">
+                    <ArrowRight className="w-4 h-4 text-indigo-300" /> Weekly auto-scoring
+                  </li>
+                  <li className="flex gap-3 items-center text-indigo-50">
+                    <ArrowRight className="w-4 h-4 text-indigo-300" /> WhatsApp reminder integration <span className="bg-indigo-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full ml-1 uppercase tracking-wider">Coming Soon</span>
+                  </li>
+                </ul>
+                <Link href="/dashboard" className="mt-8">
+                  <Button className="w-full bg-white hover:bg-indigo-50 text-indigo-600 rounded-full h-12">
+                    Start Free Trial
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       
       <footer className="bg-slate-900 py-12 text-slate-400">
@@ -131,8 +196,8 @@ export default function Home() {
           </div>
           <p className="text-sm">© 2026 RetainAI. All rights reserved.</p>
           <nav className="flex gap-6">
-            <Link className="text-sm hover:text-white transition-colors" href="#">Terms of Service</Link>
-            <Link className="text-sm hover:text-white transition-colors" href="#">Privacy Policy</Link>
+            <Link className="text-sm hover:text-white transition-colors" href="/terms">Terms of Service</Link>
+            <Link className="text-sm hover:text-white transition-colors" href="/privacy">Privacy Policy</Link>
           </nav>
         </div>
       </footer>
